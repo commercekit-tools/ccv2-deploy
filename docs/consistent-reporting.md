@@ -101,7 +101,7 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN.
 | Required hosted checks and coordinated source merge       | NOT RUN: pending final pushed head                                                                                  |
 | Real SAP, hosted Sandbox dispatch, live provider delivery | NOT RUN in this reporting task                                                                                      |
 
-Normal commands use Node 24.21.0/pnpm 12.6.0 and need no candidate variables:
+Normal commands use Node 26.13.1/pnpm 12.6.0 and need no candidate variables:
 
 ```sh
 pnpm install --frozen-lockfile

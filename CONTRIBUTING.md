@@ -7,7 +7,7 @@ preparation, candidate environment flag or action-kit checkout is needed.
 [Reporting evidence](docs/consistent-reporting.md) retains the prior source-stage
 provenance separately.
 
-Use Node 24.21.0 and pnpm 12.6.0 (`corepack enable`). Install with `pnpm install --frozen-lockfile`. The package is private and must not be published to npm.
+Use Node 26.13.1 and pnpm 12.6.0. Install pinned Corepack first (`npm install --global corepack@0.36.0`), then run `corepack enable`. Install with `pnpm install --frozen-lockfile`. The package is private and must not be published to npm. GitHub executes the Action on Node 24; the existing cross-platform bundle checks retain Node 24 compatibility while the full development quality gate runs on Node 26.
 
 Run `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm contracts:check`, `pnpm test`, `pnpm test:coverage`, `pnpm audit`, `pnpm bundle`, `pnpm bundle:check`, `pnpm scan:public`, and `pnpm quality`. Coverage gates require 95% statements, branches, lines, and functions. Commit reproducible dist and its license inventory.
 
