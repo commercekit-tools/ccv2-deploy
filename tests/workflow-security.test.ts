@@ -1,6 +1,20 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { it, expect } from "vitest";
 const read = (p: string) => readFileSync(p, "utf8");
+it("uses Node 26 for development and retains focused Node 24 Action coverage", () => {
+  const version = read(".node-version").trim();
+  expect(version).toMatch(/^26\.\d+\.\d+$/);
+  const pkg = JSON.parse(read("package.json"));
+  expect(pkg.engines.node).toBe(`>=24.0.0 <25.0.0 || >=${version} <27.0.0`);
+  const [quality, runtime] = read(".github/workflows/ci.yml").split(
+    "  cross-platform:",
+  );
+  expect(quality).toContain("node-version-file: .node-version");
+  expect(quality).toContain("npm install --global corepack@0.36.0");
+  expect(runtime).toContain("node-version: 24.21.0");
+  expect(runtime).toContain("tests/action.test.ts tests/bundle.test.ts");
+  expect(read("action.yml")).toContain("using: node24");
+});
 it("pins all external Actions and forbids privileged triggers, artifacts, and releases", () => {
   for (const file of readdirSync(".github/workflows")) {
     const s = read(".github/workflows/" + file);
